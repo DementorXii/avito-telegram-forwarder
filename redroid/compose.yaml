@@ -1,0 +1,51 @@
+name: relay-redroid
+services:
+  android:
+    image: redroid/redroid:14.0.0-latest
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:15555:5555"
+    volumes:
+      - android-data:/data
+    cpus: 4
+    mem_limit: 5g
+    command:
+      - androidboot.use_memfd=1
+      - androidboot.redroid_gpu_mode=guest
+      - androidboot.redroid_width=720
+      - androidboot.redroid_height=1280
+      - androidboot.redroid_dpi=320
+      - androidboot.redroid_fps=30
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    restart: unless-stopped
+    mem_limit: 6g
+    cpus: 4
+    environment:
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_NO_CLOUD: '1'
+    volumes:
+      - models:/root/.ollama
+    networks: [drafts]
+  listener:
+    build: .
+    profiles: [notifications]
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [default, drafts]
+    volumes:
+      - bridge:/bridge:ro
+      - queue:/state
+networks:
+  drafts:
+volumes:
+  models:
+  android-data:
+  queue:
+  bridge:
+    external: true
+    name: ${BRIDGE_VOLUME:-avito-forwarder_bridge}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic check of Avito forwarder
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

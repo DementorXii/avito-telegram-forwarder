@@ -1,0 +1,33 @@
+name: avito-forwarder
+services:
+  forwarder:
+    build: .
+    init: true
+    restart: unless-stopped
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:16080:6080"
+    volumes:
+      - bridge:/bridge:ro
+      - browser:/data
+      - ./selectors.json:/app/selectors.json:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  telegram:
+    image: python:3.12-slim
+    restart: unless-stopped
+    network_mode: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["python", "-B", "/telegram_bridge.py"]
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      OWNER_ID: ${OWNER_ID:-}
+    volumes:
+      - bridge:/bridge
+      - ./telegram_bridge.py:/telegram_bridge.py:ro
+      - ./.proxy:/run/tg-proxy:ro
+volumes:
+  bridge:
+  browser:

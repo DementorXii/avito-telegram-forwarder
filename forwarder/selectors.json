@@ -1,0 +1,10 @@
+{
+  "url": "https://www.avito.ru/profile/messenger",
+  "row": "a[href*='/messenger/'], a[href*='/messenger?'], [data-channel-id], [data-chat-id]",
+  "preview": "[data-marker*='last-message'], [data-marker*='lastMessage'], [data-marker*='preview'], [class*='lastMessage'], [class*='last-message']",
+  "title": "[data-marker*='title'], [data-marker*='user-name'], [class*='-title-']",
+  "time": "time, [data-marker*='time'], [class*='-time-']",
+  "unread": "[data-marker*='unread'], [aria-label*='непрочитан' i]",
+  "outgoing": "[data-direction='outgoing']",
+  "empty": "[data-marker='messenger/empty']"
+}

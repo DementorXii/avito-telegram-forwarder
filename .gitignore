@@ -1,0 +1,17 @@
+.env*
+.proxy
+*.db*
+*.sqlite*
+*.log
+*.zip
+*.pem
+*.key
+*.apk
+*.bak
+__pycache__/
+.venv/
+node_modules/
+scrcpy*/
+data/
+state/
+.config/

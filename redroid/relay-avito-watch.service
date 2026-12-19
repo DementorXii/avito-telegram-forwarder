@@ -1,0 +1,16 @@
+[Unit]
+Description=Check reDroid, Avito relay and Telegram bridge
+After=docker.service
+ConditionPathExists=/run/docker.sock
+
+[Service]
+Type=oneshot
+RuntimeDirectory=relay-avito-watch
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0700
+ExecStart=/usr/local/sbin/relay-avito-watch
+TimeoutStartSec=240
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
